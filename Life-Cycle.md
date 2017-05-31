@@ -24,15 +24,22 @@ OR
 A pluggable module (plugin) has a well designed life-cycle, governing state of earthjs, like hooking-up to the instance of earthjs, resize, refresh, and onInterval basis need to run specific code.
 
 EarthJS support svg, canvas, and Threejs WEBGL as a layer to generate globe, common pattern using this layering should follow:
-- svg - needed to have mouse event attached
+- svg - for easy attaching event
 - canvas - lightweight plotting large data set
-- Threejs - targeted to desktop and more smooth UX
+- Threejs - targeted to desktop and reduce CPU usage
 
-##### onReady
-
-* urls: [urls, ...]
-* onReady(err, <data, ...>)
-* onInit()
-* onResize()
-* onRefresh()
-* onInterval()
+A bare-bones plugin implementation may look like this:
+```javascript
+export default function(url='/some/path.json') {
+    // internal scope
+    return {
+        name: 'samplePlugin',
+        urls: [url],
+        onReady(err, data) {...},
+        onInit() {...},
+        onResize() {...},
+        onRefresh() {...},
+        onInterval() ...{}
+    }
+}
+```
