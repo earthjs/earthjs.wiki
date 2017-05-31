@@ -1,4 +1,12 @@
-# The fife cycle
+4 optional options to start earthjs:
+```js
+const p = earthjs({
+    height: 900, // 500
+    width: 1200, // 700
+    rotate: 0,   // 130
+    select: '#earthjs' // #earth
+});
+```
 
 A pluggable module (plugin) has a well designed life-cycle, governing state of earthjs, like hooking-up to the instance of earthjs, resize, refresh, and onInterval basis need to run specific code.
 
