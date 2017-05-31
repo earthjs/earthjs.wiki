@@ -41,4 +41,4 @@ to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earth
     })
 </script>
 ```
-to start triggering ajax call function **ready()** need to be called with parameter of code that will be executed after successfully ajax called, g.**svgDraw()** will be drawing the world.
+to start triggering ajax, use function **ready()** and pass in parameter code to be executed after successfully ajax call, use g.**svgDraw()** to draw the world.
