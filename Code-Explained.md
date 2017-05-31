@@ -28,7 +28,8 @@ at this point, code is preparing svg to be use and internal state is intialized.
 </svg>
 ```
 ### add *worldPlugin*
-to draw the world, it need to use worldPlugin, one of the options need to be pass is url topojson world.
+to draw the world, it need to use <a href="https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js" target="_blank">worldPlugin</a>, one of the options need to be pass is url topojson world.
+
 ```html
 <svg id="earth"/>
 
