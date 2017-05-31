@@ -28,7 +28,7 @@ at this point, code is preparing svg to be use and internal state is intialized.
 </svg>
 ```
 ### add *worldPlugin*
-to draw the world, it need to use worldPlugin, one of the options need to be pass is url topojson of world
+to draw the world, it need to use worldPlugin, one of the options need to be pass is url topojson world.
 ```html
 <svg id="earth"/>
 
@@ -40,3 +40,4 @@ to draw the world, it need to use worldPlugin, one of the options need to be pas
     })
 </script>
 ```
+to start triggering ajax call function **ready()** need to be called with parameter of code that will be executed after successfully ajax called, g.**svgDraw()** will be drawing the world.
