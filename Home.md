@@ -1,1 +1,1 @@
-Welcome to the earthjs wiki!
+Welcome to the earthjs wiki!.
