@@ -1,9 +1,9 @@
-Start earthjs with all options:
+## Start earthjs with all options:
 ```html
 <svg id="earthjs"/>
 
 <script>
-    const p = earthjs({
+    const g = earthjs({
         height: 900, // 500
         width: 1200, // 700
         rotate: 0,   // 130
@@ -11,12 +11,32 @@ Start earthjs with all options:
     });
 </script>
 ```
-OR start earthjs w/o (using default) options:
+## Start earthjs w/o (using default) options:
 
 ```html
 <svg id="earth"/>
 
 <script>
-    const p = earthjs();
+    const g = earthjs();
+</script>
+```
+at this point, code is preparing svg to be use and internal state is intialized.  
+
+```html
+<svg id="earth" width="700" height="500">
+    <defs></defs>
+</svg>
+```
+### add *worldPlugin*
+to draw the world, it need to use worldPlugin, one of the options need to be pass is url topojson of world
+```html
+<svg id="earth"/>
+
+<script>
+    const g = earthjs();
+    g.register(earthjs.plugins.worldPlugin('./d/world-110m.json'));
+    g.ready(function(){
+        g.svgDraw();
+    })
 </script>
 ```
