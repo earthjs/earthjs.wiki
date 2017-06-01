@@ -55,7 +55,6 @@ export default function(urlWorld, urlCountryNames) {
     return {
         name: 'worldPlugin',
         onInit() {
-            ...
             this.$.svgAddWorldOrCountries = svgAddWorldOrCountries;
             ...
         }
@@ -65,7 +64,6 @@ export default function(urlWorld, urlCountryNames) {
 **svgDraw()** will try to find matches function listed on the [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js) renderOrder array and execute it:
 ```javascript
 renderOrder: [
-    ...
     'svgAddWorldOrCountries',
     ...
 ],
