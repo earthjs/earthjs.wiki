@@ -11,7 +11,7 @@
     });
 </script>
 ```
-## Start earthjs w/o (using default) options:
+## Start earthjs w/o (use default) options:
 
 ```html
 <svg id="earth"/>
