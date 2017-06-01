@@ -37,9 +37,8 @@ to start triggering ajax, use function **ready()** and pass in parameter code to
 ![worldPlugin](https://earthjs.github.io/images/worldPlugin.png)
 
 #### how svgDraw works
-you need to digging into  [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js) code or check below snippet code. basically exposing **svgAddWorldOrCountries()** to the **$** namespace
+you need to digging into  [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js) or check below snippet code. basically exposing **svgAddWorldOrCountries()** to the **$** namespace
 ```javascript
-
 export default function(urlWorld, urlCountryNames) {
     function svgAddWorldOrCountries() {...}
     ...
@@ -53,3 +52,30 @@ export default function(urlWorld, urlCountryNames) {
 }
 ```
 **svgDraw()** will try to find matches function in **$** namespace with **renderOrder** array in [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js) and execute it.
+
+### using canvas to draw the world
+Canvas is much faster to draw compared with SVG, to begin with we need use [*canvasPlugin*](https://github.com/earthjs/earthjs/blob/master/src/plugins/canvasPlugin.js) and [*worldCanvas*](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
+```javascript
+const g = earthjs();
+g.register(earthjs.plugins.canvasPlugin());
+g.register(earthjs.plugins.worldCanvas('./d/world-110m.json'));
+g.ready(function(){
+    g.svgDraw();
+})
+
+```
+snippet code of [*worldCanvas*](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
+
+```javascript
+export default function(urlWorld, urlCountryNames) {
+    function canvasAddWorldOrCountries() {...}
+    ...
+    return {
+        name: 'worldCanvas',
+        onInit() {
+            this.$.canvasAddWorldOrCountries = canvasAddWorldOrCountries;
+            ...
+        }
+    }
+}
+```
