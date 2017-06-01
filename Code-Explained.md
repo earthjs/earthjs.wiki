@@ -22,24 +22,15 @@
 ```
 at this point, code is preparing svg to be use and internal state is intialized.  
 
-```html
-<svg id="earth" width="700" height="500">
-    <defs></defs>
-</svg>
-```
 ### add *worldPlugin*
 to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js), one of the options need to be pass is url topojson world.
 
-```html
-<svg id="earth"/>
-
-<script>
-    const g = earthjs();
-    g.register(earthjs.plugins.worldPlugin('./d/world-110m.json'));
-    g.ready(function(){
-        g.svgDraw();
-    })
-</script>
+```javascript
+const g = earthjs();
+g.register(earthjs.plugins.worldPlugin('./d/world-110m.json'));
+g.ready(function(){
+    g.svgDraw();
+})
 ```
 to start triggering ajax, use function **ready()** and pass in parameter code to be executed after successfully ajax call, use g.**svgDraw()** to draw the world.
 
@@ -61,10 +52,4 @@ export default function(urlWorld, urlCountryNames) {
     }
 }
 ```
-**svgDraw()** will try to find matches function in **$** namespace with renderOrder array in [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js) and execute it:
-```javascript
-renderOrder: [
-    'svgAddWorldOrCountries',
-    ...
-],
-```
+**svgDraw()** will try to find matches function in **$** namespace with **renderOrder** array in [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js) and execute it.
