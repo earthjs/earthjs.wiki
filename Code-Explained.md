@@ -64,6 +64,20 @@ g.ready(function(){
 })
 
 ```
+snippet code of [*canvasPlugin*](https://github.com/earthjs/earthjs/blob/master/src/plugins/canvasPlugin.js)
+```javascript
+export default () => {
+    function svgAddCanvas() {...}
+
+    return {
+        name: 'canvasPlugin',
+        onInit() {
+            this.$.svgAddCanvas = svgAddCanvas;
+            ...
+        }
+    }
+}
+```
 snippet code of [*worldCanvas*](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
 
 ```javascript
