@@ -79,3 +79,25 @@ export default function(urlWorld, urlCountryNames) {
     }
 }
 ```
+Complete **renderOrder** array in [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js)
+```javascript
+renderOrder: [
+    'renderThree',
+    'svgAddDropShadow',
+    'svgAddCanvas',
+    'canvasAddGraticule',
+    'canvasAddWorldOrCountries',
+    'canvasAddDots',
+    'svgAddOcean',
+    'svgAddGlobeShading',
+    'svgAddGraticule',
+    'svgAddWorldOrCountries',
+    'svgAddGlobeHilight',
+    'svgAddPlaces',
+    'svgAddPings',
+    'svgAddDots',
+    'svgAddBar',
+],
+```
+#### Why do we need renderOrder to render SVG or Canvas ?
+for Canvas rendering multiple times will result of overwrite the previous rendered, for SVG the next paint that have the same location will paint on top of it.  [SVG2](https://www.w3.org/TR/SVG2/render.html#ZIndexProperty) can use z-index to change the order of paint, but need to understand the spec.
