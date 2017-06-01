@@ -98,9 +98,9 @@ Complete **renderOrder** array in [earthjs](https://github.com/earthjs/earthjs/b
 renderOrder: [
     'renderThree',
     'svgAddDropShadow',
-    'svgAddCanvas',
+    'svgAddCanvas', // <=
     'canvasAddGraticule',
-    'canvasAddWorldOrCountries',
+    'canvasAddWorldOrCountries', // <=
     'canvasAddDots',
     'svgAddOcean',
     'svgAddGlobeShading',
