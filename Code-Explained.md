@@ -46,7 +46,7 @@ to start triggering ajax, use function **ready()** and pass in parameter code to
 ![worldPlugin](https://earthjs.github.io/images/worldPlugin.png)
 
 #### how svgDraw works
-you need to digging into  [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js) code or check below snippet code. basically exposing functions to the **$** namespace
+you need to digging into  [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js) code or check below snippet code. basically exposing **svgAddWorldOrCountries()** to the **$** namespace
 ```javascript
 
 export default function(urlWorld, urlCountryNames) {
@@ -61,7 +61,7 @@ export default function(urlWorld, urlCountryNames) {
     }
 }
 ```
-**svgDraw()** will try to find matches function listed on the [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js) renderOrder array and execute it:
+**svgDraw()** will try to find matches function in **$** namespace with renderOrder array in [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js) and execute it:
 ```javascript
 renderOrder: [
     'svgAddWorldOrCountries',
