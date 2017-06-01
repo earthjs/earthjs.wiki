@@ -51,9 +51,7 @@ you need to digging into  [worldPlugin](https://github.com/earthjs/earthjs/blob/
 
 export default function(urlWorld, urlCountryNames) {
     function svgAddWorldOrCountries() {...}
-    function svgAddWorld() {...}
-    function svgAddLakes() {...}
-    function svgAddCountries() {...}
+    ...
     return {
         name: 'worldPlugin',
         onInit() {
