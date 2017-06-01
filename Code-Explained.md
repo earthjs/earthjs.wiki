@@ -66,3 +66,23 @@ export default function(urlWorld, urlCountryNames) {
     }
 }
 ```
+**svgDraw()** will try to find matches function listed on the earthjs renderOrder array and execute it:
+```javascript
+renderOrder: [
+    'renderThree',
+    'svgAddDropShadow',
+    'svgAddCanvas',
+    'canvasAddGraticule',
+    'canvasAddWorldOrCountries',
+    'canvasAddDots',
+    'svgAddOcean',
+    'svgAddGlobeShading',
+    'svgAddGraticule',
+    'svgAddWorldOrCountries', //<=
+    'svgAddGlobeHilight',
+    'svgAddPlaces',
+    'svgAddPings',
+    'svgAddDots',
+    'svgAddBar',
+],
+```
