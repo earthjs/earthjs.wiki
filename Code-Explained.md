@@ -59,9 +59,7 @@ export default function(urlWorld, urlCountryNames) {
         onInit() {
             ...
             this.$.svgAddWorldOrCountries = svgAddWorldOrCountries;
-            this.$.svgAddCountries = svgAddCountries;
-            this.$.svgAddLakes = svgAddLakes;
-            this.$.svgAddWorld = svgAddWorld;
+            ...
         }
     }
 }
