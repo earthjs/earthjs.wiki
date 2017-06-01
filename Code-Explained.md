@@ -42,4 +42,27 @@ to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earth
 </script>
 ```
 to start triggering ajax, use function **ready()** and pass in parameter code to be executed after successfully ajax call, use g.**svgDraw()** to draw the world.
+
 ![worldPlugin](https://earthjs.github.io/images/worldPlugin.png)
+
+#### how svgDraw works
+you need to digging into  [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js) code or check below snippet code. 
+```javascript
+
+export default function(urlWorld, urlCountryNames) {
+    function svgAddWorldOrCountries() {...}
+    function svgAddWorld() {...}
+    function svgAddLakes() {...}
+    function svgAddCountries() {...}
+    return {
+        name: 'worldPlugin',
+        onInit() {
+            ...
+            this.$.svgAddWorldOrCountries = svgAddWorldOrCountries;
+            this.$.svgAddCountries = svgAddCountries;
+            this.$.svgAddLakes = svgAddLakes;
+            this.$.svgAddWorld = svgAddWorld;
+        }
+    }
+}
+```
