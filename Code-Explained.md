@@ -39,22 +39,25 @@ To paint the graticule it need to call **svgDraw()**.
 ### Some scenarios that can be happend to the globe
 Whether it use SVG, Canvas or Threejs, the (plugin) developer who use earthjs library should be able to understand in which part of earthjs code and which part of the plugins do the trick.
 
-use cases | earthjs code | plugins code
-----------|--------------|-------------
-Paint     | g.svgDraw()  | g.$.[func. name]
-Resize    | g._.resize() | g.[pluginName].onResize()
-Rotate    | g._.rotate() | g.[pluginName].onRefresh()
-Drag      | g._.rotate() | g.[pluginName].onRefresh()
+use cases | earthjs code
+----------|--------------
+Paint     | g.svgDraw()  
+Drag      | g._.rotate()
+Rotate    | g._.rotate()
+Resize    | g._.resize()
 
 **g.** represent the instance of earthjs._
 
 Correspinging plugin function is getting called:
 
-|g.register(earthjs.plugins.[pluginName]());
-|---
-| g.[pluginName].onInit()
+earthjs code    | plugins code
+----------------|------------------------
+g.svgDraw()     | g.$.[func. name]
+g.register(...) | g.[pluginName].onInit()
+g._.resize()    | g.[pluginName].onResize()
+g._.refresh()   | g.[pluginName].onRefresh()
 
-If plugin functionality is to paint/draw, it need to register function to **$** namespace.
+If plugin functionality is to paint/draw, it need to register function to **$** namespace._
 
 ### add *worldPlugin*
 to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js), one of the options need to be pass is url topojson world.
