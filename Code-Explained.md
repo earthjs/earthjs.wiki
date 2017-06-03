@@ -11,7 +11,7 @@
     });
 </script>
 ```
-Four Available option can be define, options to define SVG **width** & **height**, **rotate** the globe to specific degree, and **select** is to get the SVG element from DOM. Those options can be omitted and internally will use the default value, values commented on right are default value.
+Four Available option can be define, options to define SVG size use **width** & **height**, option to display the globe to specific degree use **rotate**, and to get the SVG element from DOM use **select**. Those options can be omitted and default value will be used, values commented on right are default value.
 ## Start earthjs w/o (use default) options:
 
 ```html
@@ -23,6 +23,25 @@ Four Available option can be define, options to define SVG **width** & **height*
 ```
 at this point, code is preparing svg to be use and internal state is initialized.  
 
+### add *graticulePlugin*
+```html
+<svg id="earth"/>
+
+<script>
+    const g = earthjs();
+    g.register(earthjs.plugins.graticulePlugin());
+    g.svgDraw();
+</script>
+```
+Graticule data is predefined in D3js, no external data needed, but it [need some code](https://bl.ocks.org/mbostock/5731578) to show it. The  [graticulePlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/graticulePlugin.js) is defined for it, and in here we can examine the code understanding some of scenario the can be happend when user do the basic interaction to the globe. To paint the graticule it need to call **svgDraw()**.
+
+### Some scenarios that can be happend to the globe
+Whether it use SVG, Canvas or Threejs, it should be able to:
+* paint the globe 
+* rotate the globe 
+* resize the globe
+* drag the globe to specific degree
+
 ### add *worldPlugin*
 to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js), one of the options need to be pass is url topojson world.
 
@@ -33,7 +52,7 @@ g.ready(function(){
     g.svgDraw();
 })
 ```
-to start triggering ajax, use function **ready()** and pass in parameter code to be executed after successfully ajax call, use g.**svgDraw()** to draw the world.
+to start triggering ajax, use function **ready()** and pass in parameter code to be executed after successfully ajax call.
 
 ![worldPlugin](https://earthjs.github.io/images/worldPlugin.png)
 
