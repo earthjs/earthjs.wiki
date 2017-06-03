@@ -41,12 +41,19 @@ Whether it use SVG, Canvas or Threejs, the (plugin) developer who use earthjs li
 
 use cases | earthjs code | plugins code
 ----------|--------------|-------------
-Paint     | g.svgDraw()  | g.$.[fn name]
+Paint     | g.svgDraw()  | g.$.[func. name]
 Resize    | g._.resize() | g.[pluginName].onResize()
 Rotate    | g._.rotate() | g.[pluginName].onRefresh()
 Drag      | g._.rotate() | g.[pluginName].onRefresh()
 
-**g.** represent the instace of earthjs._
+**g.** represent the instance of earthjs._
+
+Correspinging plugin function is getting called:
+|g.register(earthjs.plugins.graticulePlugin());
+|---
+| g.[pluginName].onInit()
+
+If plugin functionality is to paint/draw, it need to register function to **$** namespace.
 
 ### add *worldPlugin*
 to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js), one of the options need to be pass is url topojson world.
