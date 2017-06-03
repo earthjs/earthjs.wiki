@@ -58,7 +58,8 @@ g.register(...)    | g.[pluginName].onInit()
 g._.resize()       | g.[pluginName].onResize()
 g._.refresh()      | g.[pluginName].onRefresh()
 
-If plugin functionality is to paint/draw, it need to register function to **$** namespace._
+If plugin functionality is to paint/draw, it need to register function to **$** namespace.
+
 \*\* when plugin return value contain {urls:...}, it will **register promeses ajax call** and will execute onReady function.
 
 ### add *worldPlugin*
