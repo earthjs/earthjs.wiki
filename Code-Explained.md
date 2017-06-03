@@ -49,6 +49,7 @@ Drag      | g._.rotate() | g.[pluginName].onRefresh()
 **g.** represent the instance of earthjs._
 
 Correspinging plugin function is getting called:
+
 |g.register(earthjs.plugins.graticulePlugin());
 |---
 | g.[pluginName].onInit()
