@@ -11,6 +11,7 @@
     });
 </script>
 ```
+Four Available option can be define, options to define SVG **width** & **height**, **rotate** the globe to specific degree, and **select** is to get the SVG element from DOM. Those options can be omitted and internally will use the default value, values commented on right are default value.
 ## Start earthjs w/o (use default) options:
 
 ```html
@@ -20,7 +21,7 @@
     const g = earthjs();
 </script>
 ```
-at this point, code is preparing svg to be use and internal state is intialized.  
+at this point, code is preparing svg to be use and internal state is initialized.  
 
 ### add *worldPlugin*
 to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js), one of the options need to be pass is url topojson world.
