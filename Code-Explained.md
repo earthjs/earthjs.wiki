@@ -33,17 +33,19 @@ at this point, code is preparing svg to be use and internal state is initialized
     g.svgDraw();
 </script>
 ```
-Graticule data is predefined in D3js, no external data needed, but it [need some code](https://bl.ocks.org/mbostock/5731578) to show it. The  [graticulePlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/graticulePlugin.js) is defined for it, and in there we can examine the code to understanding some of scenario the can be happend when user do the basic interaction to the globe. 
+Graticule data is predefined in D3js, no external data needed, but it [need some code](https://bl.ocks.org/mbostock/5731578) to show it. The  [graticulePlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/graticulePlugin.js) is defined for it, and in there we can examine the code to understanding some of scenario the can be happend when user do the basic interaction to the globe.
 To paint the graticule it need to call **svgDraw()**.
 
 ### Some scenarios that can be happend to the globe
 Whether it use SVG, Canvas or Threejs, the (plugin) developer who use earthjs library should be able to understand in which part of earthjs code and which part of the plugins do the trick.
+
 use cases | earthjs code | plugins code
 ----------|--------------|-------------
 Paint     | g.svgDraw()  | g.$.[fn name]
 Resize    | g._.resize() | g.[pluginName].onResize()
 Rotate    | g._.rotate() | g.[pluginName].onRefresh()
 Drag      | g._.rotate() | g.[pluginName].onRefresh()
+
 **g.** represent the instace of earthjs._
 
 ### add *worldPlugin*
