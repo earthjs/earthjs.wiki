@@ -50,14 +50,16 @@ Resize    | g._.resize()
 
 Correspinging plugin function is getting called:
 
-earthjs code    | plugins code
-----------------|------------------------
-g.svgDraw()     | g.$.[func. name]
-g.register(...) | g.[pluginName].onInit()
-g._.resize()    | g.[pluginName].onResize()
-g._.refresh()   | g.[pluginName].onRefresh()
+earthjs code       | plugins code
+-------------------|------------------------
+g.svgDraw()        | g.$.[func. name]
+g.register(...)    | g.[pluginName].onInit()
+{urls:} is defined | g.[pluginName].onReady()**
+g._.resize()       | g.[pluginName].onResize()
+g._.refresh()      | g.[pluginName].onRefresh()
 
 If plugin functionality is to paint/draw, it need to register function to **$** namespace._
+\*\* when plugin return value contain {urls:...}, it will **register promeses ajax call** and will execute onReady function.
 
 ### add *worldPlugin*
 to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js), one of the options need to be pass is url topojson world.
