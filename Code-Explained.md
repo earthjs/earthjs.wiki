@@ -155,3 +155,5 @@ renderOrder: [
 ```
 #### Why do we need renderOrder to render SVG or Canvas ?
 for Canvas rendering multiple times will result of overwrite the previous rendered, for SVG the next paint that have the same location will paint on top of it.  [SVGv2.0](https://www.w3.org/TR/SVG2/render.html#ZIndexProperty) can use z-index to change the order of paint, but need to understand the spec.
+
+![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers2.png)
