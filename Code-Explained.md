@@ -225,4 +225,9 @@ Here is the illustration layers get drawn with different position, just to get t
 ![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers2.png)
 ![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers3.png)
 
+#### Mixed Two Earth
+by mixing two earth with different degree of 180, it can show and know that the other side of earth one with day time and the other with night time, example below show mixed between asia and america continent. 
+
+![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers4.png)
 * non interactive SVG should be change to use canvas.
+
