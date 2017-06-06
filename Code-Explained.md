@@ -222,7 +222,7 @@ but when **graticuleCanvas** z-index is higher than **worldCanvas**, the opposit
 
 Here is the illustration layers get drawn with different position, just to get the feeling of the layers.
 
-![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers3.png)
 ![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers2.png)
+![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers3.png)
 
 * non interactive SVG should be change to use canvas.
