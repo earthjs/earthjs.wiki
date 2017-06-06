@@ -23,7 +23,7 @@ Four Available option can be define, options to define SVG size use **width** & 
 ```
 at this point, code is preparing svg to be use and internal state is initialized.  
 
-### add *graticulePlugin*
+### Add *graticulePlugin*
 ```html
 <svg id="earth"/>
 
@@ -62,7 +62,7 @@ If plugin functionality is to paint/draw, it need to register function to **$** 
 
 \*\* when plugin return value contain {urls:...}, it will **register promeses ajax call** and will execute onReady function.
 
-### add *worldPlugin*
+### Add *worldPlugin*
 to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js), one of the options need to be pass is url topojson world.
 
 ```javascript
@@ -76,7 +76,7 @@ to start triggering ajax, use function **ready()** and pass in parameter code to
 
 ![worldPlugin](https://earthjs.github.io/images/worldPlugin.png)
 
-#### how svgDraw works
+#### How svgDraw works
 you need to digging into  [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js) or check below snippet code. basically exposing **svgAddWorldOrCountries()** to the **$** namespace
 ```javascript
 export default function(urlWorld, urlCountryNames) {
@@ -93,8 +93,8 @@ export default function(urlWorld, urlCountryNames) {
 ```
 **svgDraw()** will try to find matches function in **$** namespace with **renderOrder** array in [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js) and execute it.
 
-### using canvas to draw the world
-Canvas is much faster to draw compared with SVG, to begin with we need use [*canvasPlugin*](https://github.com/earthjs/earthjs/blob/master/src/plugins/canvasPlugin.js) and [*worldCanvas*](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
+### Using canvas to draw the world
+Canvas is much faster to draw compared with SVG, to begin with we need to use [*canvasPlugin*](https://github.com/earthjs/earthjs/blob/master/src/plugins/canvasPlugin.js) and [*worldCanvas*](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
 ```javascript
 const g = earthjs();
 g.register(earthjs.plugins.canvasPlugin());
@@ -161,7 +161,7 @@ earthjs can use multiple layers and from the perspective of developer who use it
 
 ![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers.png)
 
-##### Internal canvas
+##### Internal Canvas.
 Example SVG & Canvas plugins used to generate **ocean**, **graticule** and **land** of the world. Canvas  automatically generated inside SVG element as **foreignObject**.
 ```html
 <svg id="earth"></svg>
@@ -178,7 +178,7 @@ Example SVG & Canvas plugins used to generate **ocean**, **graticule** and **lan
 ```
 When resizing the browser using [cmd] + [+], canvas inside SVG will not honor the command, as a result canvas will not change the size but the SVG will resize.
 
-##### External canvas
+##### External Canvas.
 To overcome canvas drawing need to move to standalone canvas container, outside of SVG.
 ```html
 <svg id="earth"></svg>
@@ -192,7 +192,7 @@ To overcome canvas drawing need to move to standalone canvas container, outside 
 </script>
 ```
 
-##### Control in which layer plugins should draw to
+##### Control which layer Canvas plugins should draw to.
 in here, **graticuleCanvas** draw to the first canvas and **worldCanvas** draw to the second. as both canvas are using same z-index, **worldCanvas** will cover **graticule**
 ```html
 <svg id="earth"></svg>
@@ -219,6 +219,8 @@ in here, **graticuleCanvas** draw to the first canvas and **worldCanvas** draw t
 </script>
 ```
 but when **graticuleCanvas** z-index is higher than **worldCanvas**, the opposite happend, **graticule** will cover the **world**.
+
+Here is the illustration layers get drawn with different position, just to get the feeling of the layers.
 
 ![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers2.png)
 
