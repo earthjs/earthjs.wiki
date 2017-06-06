@@ -12,7 +12,7 @@
 </script>
 ```
 Four Available option can be define, options to define SVG size use **width** & **height**, option to display the globe to specific degree use **rotate**, and to get the SVG element from DOM use **select**. Those options can be omitted and default value will be used, values commented on right are default value.
-## Start earthjs w/o (use default) options:
+## Start earthjs with default options:
 
 ```html
 <svg id="earth"/>
@@ -156,4 +156,68 @@ renderOrder: [
 #### Why do we need renderOrder to render SVG or Canvas ?
 for Canvas rendering multiple times will result of overwrite the previous rendered, for SVG the next paint that have the same location will paint on top of it.  [SVGv2.0](https://www.w3.org/TR/SVG2/render.html#ZIndexProperty) can use z-index to change the order of paint, but need to understand the spec.
 
+#### Layers
+earthjs can use multiple layers and from the perspective of developer who use it can be transparent, by mixing use of svg plugins and canvas. Or manipulate/control in which layer plugin should be drawing to.
+
 ![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers2.png)
+
+##### Internal canvas
+Example SVG & Canvas plugins used to generate **ocean**, **graticule** and **land** of the world. Canvas  automatically generated inside SVG element as **foreignObject**.
+```html
+<svg id="earth"></svg>
+<script>
+    const g = earthjs();
+    g.register(earthjs.plugins.oceanPlugin());
+    g.register(earthjs.plugins.graticulePlugin());
+    g.register(earthjs.plugins.canvasPlugin());
+    g.register(earthjs.plugins.worldCanvas('./d/world-110m.json'));
+    g.ready(function(){
+        g.svgDraw();
+    })
+</script>
+```
+When resizing the browser using [cmd] + [+], canvas inside SVG will not honor the command, as a result canvas will not change the size but the SVG will resize.
+
+##### External canvas
+To overcome canvas drawing need to move to standalone canvas container, outside of SVG.
+```html
+<svg id="earth"></svg>
+<canvas></canvas>
+<script>
+    // code same as above
+    g.canvasPlugin.selectAll('canvas');
+    g.ready(function(){
+        g.svgDraw();
+    })
+</script>
+```
+
+##### Control in which layer plugins should draw to
+in here, **graticuleCanvas** draw to the first canvas and **worldCanvas** draw to the second. as both canvas are using same z-index, **worldCanvas** will cover **graticule**
+```html
+<svg id="earth"></svg>
+<canvas></canvas>
+<canvas></canvas>
+<script>
+    const g = earthjs();
+    g.register(earthjs.plugins.versorDragPlugin());
+    g.register(earthjs.plugins.oceanPlugin());
+    g.register(earthjs.plugins.canvasPlugin());
+    g.register(earthjs.plugins.graticuleCanvas());
+    g.register(earthjs.plugins.worldCanvas('./d/world-110m.json'));
+
+    g.graticuleCanvas.style({line: 'rgba(119,119,119, 1)'});
+    g.worldCanvas.style({land: 'rgba(117, 87, 57, 1)'});
+
+    g.canvasPlugin.selectAll('canvas');
+    g.graticuleCanvas.drawTo([0]);
+    g.worldCanvas.drawTo([1]);
+
+    g.ready(function(){
+        g.svgDraw();
+    })
+</script>
+```
+but when **graticuleCanvas** z-index is higher than **worldCanvas**, the opposite happend, **graticule** will cover the **world**.
+
+* non interactive SVG should be change to use canvas.
