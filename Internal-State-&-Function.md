@@ -1,4 +1,5 @@
 ### earthjs()
+#### _State_
 ##### Need during the lifecycle
     - obj._.options.width* // 700
     - obj._.options.height* // 500
