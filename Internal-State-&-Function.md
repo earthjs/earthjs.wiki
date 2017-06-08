@@ -1,14 +1,27 @@
 ### earthjs()
+
 #### _State_
-##### Need during the lifecycle
-    - obj._.options.width* // 700
-    - obj._.options.height* // 500
-    - obj._.defs - SVG defs
-    - obj._.proj - D3 projection
-    - obj._.path - D3 path used for canvas
 
 ##### Needed during the initial-phase
     - obj._.options.select* // #earth 
     - obj._.options.rotate* // 130
 
+##### Need during the lifecycle
+    - obj._.options.width* // 700
+    - obj._.options.height* // 500
+    - obj._.svg  - SVG
+    - obj._.defs - SVG defs
+    - obj._.proj - D3 projection
+    - obj._.path - D3 path used for canvas
+    - obj._.center - [width/2, height/2]**
+    - obj.$ - namespace for svg/canvas plugins function
+
 \* this field may be pass in to earthjs(**_{select, width, height, rotate}_**) 
+
+\*\* depend on `width & height`, and `width & height` should not be updated during lifecycle 
+
+#### _Function_
+list function usually use in plugins
+
+    - obj._.rotate();
+
