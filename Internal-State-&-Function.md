@@ -13,6 +13,7 @@
     - obj._.defs - SVG defs
     - obj._.proj - D3 projection
     - obj._.path - D3 path used for canvas
+    - obj._.drag - (true/false) - state of dragging
     - obj._.center - [width/2, height/2]**
     - obj.$ - namespace for svg/canvas plugins function
 
