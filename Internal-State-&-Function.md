@@ -23,5 +23,5 @@
 #### _Function_
 list function usually use in plugins
 
-    - obj._.rotate();
+    - obj._.rotate(r);
 
