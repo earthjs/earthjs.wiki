@@ -25,6 +25,7 @@
 #### _Function_
 list function usually use in plugins
 
-    - obj._.rotate(r)
-    - obj._.refresh(x) - optional or can be regex, ex: /anvas/ 
+    - obj._.scale(y);
+    - obj._.rotate(r);
+    - obj._.refresh(x); // optional regex, ex: /anvas/ 
 
