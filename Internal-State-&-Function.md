@@ -23,9 +23,15 @@
 \*\* depend on `width & height`, and `width & height` should not be updated during lifecycle 
 
 #### _Function_
-list function usually use in plugins
+##### use in plugins
 
     - obj._.scale(y);
     - obj._.rotate(r);
     - obj._.refresh(x); // optional regex, ex: /anvas/ 
+
+##### use in application
+    - obj.register()
+    - obj.svgDraw()
+    - obj.ready()
+
 
