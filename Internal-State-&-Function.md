@@ -14,6 +14,7 @@
     - obj._.proj - D3 projection
     - obj._.path - D3 path used for canvas
     - obj._.drag - (true/false) - state of dragging
+    - obj._.versor - name space for versor functions
     - obj._.center - [width/2, height/2]**
     - obj.$ - namespace for svg/canvas plugins function
 
@@ -25,5 +26,5 @@
 list function usually use in plugins
 
     - obj._.rotate(r)
-    - obj._.refresh()
+    - obj._.refresh(x) - optional or can be regex, ex: /anvas/ 
 
