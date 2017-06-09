@@ -12,11 +12,11 @@ export default function(url='/some/path.json') {
     return {
         name: 'samplePlugin',
         urls: [url],
-        onReady(err, data) {...},
-        onInit() {...},
-        onResize() {...},
-        onRefresh() {...},
-        onInterval() ...{}
+        onReady(err, data) {},
+        onInit() {},
+        onResize() {},
+        onRefresh() {},
+        onInterval() {}
     }
 }
 ```
