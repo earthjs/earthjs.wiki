@@ -22,6 +22,11 @@ export default function(url='/some/path.json') {
 ```
 ### onReady()
 will be called after ajax call and to make ajax call it need to have the **urls** property assigned.
+Plugins:
+* [worldCanvas](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
+* [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js)
+* [worldThreejs](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldThreejs.js)
+* [placesPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/placesPlugin.js)
 
 ### onInit()
 immediately called after register the plugin to earthjs.
