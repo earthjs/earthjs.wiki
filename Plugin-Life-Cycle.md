@@ -20,6 +20,27 @@ export default function(url='/some/path.json') {
     }
 }
 ```
+### onInit()
+immediately called after register the plugin to earthjs. 
+All plugins should implement this event.
+
+### onRefresh()
+plugins that paint/draw to SVG or canvas should implement this event.
+Plugins:
+* [barPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/barPlugin.js)
+* [canvaPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/canvasPlugin.js)
+* [debugThreejs](https://github.com/earthjs/earthjs/blob/master/src/plugins/debugThreejs.js)
+* [dotsCanvas](https://github.com/earthjs/earthjs/blob/master/src/plugins/dotsCanvas.js)
+* [dotsPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/dotsPlugin.js)
+* [graticuleCanvas](https://github.com/earthjs/earthjs/blob/master/src/plugins/graticuleCanvas.js)
+* [graticulePlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/graticulePlugin.js)
+* [pingsPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/pingsPlugin.js)
+* [placesPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/placesPlugin.js)
+* [threejsPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/threejsPlugin.js)
+* [worldCanvas](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
+* [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js)
+* [worldThreejs](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldThreejs.js)
+
 ### onReady()
 will be called after ajax call and to make ajax call it need to have the **urls** property assigned.
 Plugins:
@@ -28,19 +49,12 @@ Plugins:
 * [worldThreejs](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldThreejs.js)
 * [placesPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/placesPlugin.js)
 
-### onInit()
-immediately called after register the plugin to earthjs. 
-All plugins should implement this event.
-
 ### onResize()
 plugins that paint/draw to SVG or canvas should implement this event.
 Plugins:
 * [barPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/barPlugin.js)
 * [fauxGlobePlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/fauxGlobePlugin.js)
 * [oceanPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/oceanPlugin.js)
-
-### onRefresh()
-plugins that paint/draw to SVG or canvas should implement this event.
 
 ### onInterval() 
 plugins that require to be executed on interval basis should implement this event.
