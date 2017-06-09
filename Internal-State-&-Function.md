@@ -15,12 +15,10 @@
     - obj._.path - D3 path used for canvas
     - obj._.drag - (true/false) - state of dragging
     - obj._.versor - name space for versor functions
-    - obj._.center - [width/2, height/2]**
+    - obj._.center - [obj._.options.width/2, obj._.options.height/2]
     - obj.$ - namespace for svg/canvas plugins function
 
 \* this field may be pass in to earthjs(**_{select, width, height, rotate}_**) 
-
-\*\* depend on `width & height`, and `width & height` should not be updated during lifecycle 
 
 #### _Function_
 ##### use in plugins
