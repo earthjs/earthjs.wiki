@@ -20,3 +20,17 @@ export default function(url='/some/path.json') {
     }
 }
 ```
+### onReady()
+will be called after ajax call and to make ajax call it need to have the **urls** property assigned.
+
+### onInit()
+immediately called after register the plugin to earthjs.
+
+### onResize()
+plugins that paint/draw to SVG or canvas should implement this event.
+
+### onResize()
+plugins that paint/draw to SVG or canvas should implement this event.
+
+### onInterval() 
+plugins that require to be executed on interval basis should implement this event.
