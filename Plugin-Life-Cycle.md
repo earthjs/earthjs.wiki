@@ -29,12 +29,17 @@ Plugins:
 * [placesPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/placesPlugin.js)
 
 ### onInit()
-immediately called after register the plugin to earthjs.
+immediately called after register the plugin to earthjs. 
+All plugins should implement this event.
 
 ### onResize()
 plugins that paint/draw to SVG or canvas should implement this event.
+Plugins:
+* [barPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/barPlugin.js)
+* [fauxGlobePlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/fauxGlobePlugin.js)
+* [oceanPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/oceanPlugin.js)
 
-### onResize()
+### onRefresh()
 plugins that paint/draw to SVG or canvas should implement this event.
 
 ### onInterval() 
