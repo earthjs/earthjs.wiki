@@ -73,7 +73,7 @@ g.ready(function(){
     g.svgDraw();
 })
 ```
-to start triggering ajax, use function **ready()** and pass in parameter code to be executed after successfully ajax call.
+to start triggering ajax, use function **ready()** and pass in parameter code to be executed.
 
 ![worldPlugin](https://earthjs.github.io/images/worldPlugin.png)
 
