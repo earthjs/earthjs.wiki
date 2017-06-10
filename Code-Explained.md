@@ -57,6 +57,7 @@ g.register(...)    | g.[pluginName].onInit()
 {urls:} is defined | g.[pluginName].onReady()**
 g._.resize()       | g.[pluginName].onResize()
 g._.refresh()      | g.[pluginName].onRefresh()
+g._.intervalRun()  | g.[pluginName].onInterval()
 
 If plugin functionality is to paint/draw, it need to register function to **$** namespace.
 
