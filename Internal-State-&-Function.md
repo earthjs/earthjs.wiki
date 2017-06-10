@@ -38,7 +38,7 @@
 // use:
 obj._.drag // true / false
 obj._.proj.rotate()
-obj._.rotate() // inside: obj._.refresh()
+obj._.rotate() // obj._.refresh()
 
 // implement:
 onInit()
