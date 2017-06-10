@@ -44,10 +44,10 @@ Plugins:
 ### onReady()
 will be called after ajax call and to make ajax call it need to have the **urls** property assigned.
 Plugins:
+* [placesPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/placesPlugin.js)
 * [worldCanvas](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
 * [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js)
 * [worldThreejs](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldThreejs.js)
-* [placesPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/placesPlugin.js)
 
 ### onResize()
 plugins that paint/draw to SVG or canvas should implement this event.
@@ -58,3 +58,6 @@ Plugins:
 
 ### onInterval() 
 plugins that require to be executed on interval basis should implement this event.
+Plugins:
+* [autorotatePlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/autorotatePlugin.js)
+* [pingsPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/pingsPlugin.js)
