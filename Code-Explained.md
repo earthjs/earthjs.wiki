@@ -180,7 +180,7 @@ Example SVG & Canvas plugins used to generate **ocean**, **graticule** and **lan
 When resizing the browser using [cmd] + [+], canvas inside SVG will not honor the command, as a result canvas will not change the size but the SVG will resize.
 
 ##### External Canvas.
-To overcome canvas drawing need to move to standalone canvas container, outside of SVG.
+To overcome that limitation, canvas drawing need to use standalone(outside SVG) canvas.
 ```html
 <svg id="earth"></svg>
 <canvas></canvas>
