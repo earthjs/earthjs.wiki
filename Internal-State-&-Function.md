@@ -1,12 +1,12 @@
-### earthjs()
+## earthjs()
 
-#### _State_
+### _State_
 
-##### Needed during **earthjs** initial-phase
+#### Needed during **earthjs** initial-phase
     - obj._.options.select* // #earth 
     - obj._.options.rotate* // 130
 
-##### Need during **earthjs** & **plugins** lifecycle
+#### Need during **earthjs** & **plugins** lifecycle
     - obj._.options.width* // 700
     - obj._.options.height* // 500
     - obj._.svg  - SVG
@@ -20,16 +20,23 @@
 
 \* this field may be pass in to earthjs(**_{select, width, height, rotate}_**) 
 
-#### _Function_
-##### use in plugins
+### _Function_
+
+#### use in application
+    - obj.register()
+    - obj.svgDraw()
+    - obj.ready()
+
+#### use in plugins
 
     - obj._.scale(y);
     - obj._.rotate(r);
     - obj._.refresh(x); // optional regex, ex: /anvas/ 
 
-##### use in application
-    - obj.register()
-    - obj.svgDraw()
-    - obj.ready()
-
+##### autorotatePlugin
+```javascript
+obj._.drag
+obj._.proj.rotate()
+obj._.rotate()
+```
 
