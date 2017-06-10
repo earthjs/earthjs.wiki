@@ -39,6 +39,7 @@
 obj._.drag // true / false
 obj._.proj.rotate()
 obj._.rotate() // inside: obj._.refresh()
+
 // implement:
 onInit()
 onInterval()
@@ -50,6 +51,7 @@ obj._.svg
 obj._.defs
 obj._.proj.scale()
 obj._.proj.center()
+
 //implement:
 onInit()
 onReady()
