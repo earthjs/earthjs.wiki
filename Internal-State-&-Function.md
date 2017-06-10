@@ -35,8 +35,14 @@
 
 ##### autorotatePlugin
 ```javascript
-obj._.drag
+obj._.drag // true / false
 obj._.proj.rotate()
 obj._.rotate()
 ```
-
+##### barPlugin
+```javascript
+obj._.svg
+obj._.defs
+obj._.proj.scale()
+obj._.proj.center()
+```
