@@ -2,11 +2,11 @@
 
 #### _State_
 
-##### Needed during the initial-phase
+##### Needed during **earthjs** initial-phase
     - obj._.options.select* // #earth 
     - obj._.options.rotate* // 130
 
-##### Need during the lifecycle
+##### Need during **earthjs** & **plugins** lifecycle
     - obj._.options.width* // 700
     - obj._.options.height* // 500
     - obj._.svg  - SVG
