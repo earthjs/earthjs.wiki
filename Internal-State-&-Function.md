@@ -35,6 +35,12 @@
 
 ### _Plugins_
 
+##### configPlugin
+```javascript
+// use:
+obj.svgDraw()
+```
+
 ##### wheelZoomPlugin
 ```javascript
 // use:
