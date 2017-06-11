@@ -1,5 +1,8 @@
 * [renderOrder](https://github.com/earthjs/earthjs/wiki/Code-Explained#renderorder-array-in-earthjs)
 * [Scenarios](https://github.com/earthjs/earthjs/wiki/Code-Explained#some-scenarios-that-can-be-happend-to-the-globe)
+* [Plugin Lifecycle](https://github.com/earthjs/earthjs/wiki/Plugin-Life-Cycle)
+  * [onRefresh](https://github.com/earthjs/earthjs/wiki/Plugin-Life-Cycle#onrefresh)
+  * [onResize](https://github.com/earthjs/earthjs/wiki/Plugin-Life-Cycle#onresize)
 * [Plugins](https://github.com/earthjs/earthjs/wiki/Internal-State-&-Function#plugins)
   * [wheelZoomPlugin](https://github.com/earthjs/earthjs/wiki/Internal-State-&-Function#wheelzoomplugin)
   * [versorDragPlugin](https://github.com/earthjs/earthjs/wiki/Internal-State-&-Function#versordragplugin)
