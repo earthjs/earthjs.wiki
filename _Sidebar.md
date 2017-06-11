@@ -4,6 +4,7 @@
   * [onRefresh](https://github.com/earthjs/earthjs/wiki/Plugin-Life-Cycle#onrefresh)
   * [onResize](https://github.com/earthjs/earthjs/wiki/Plugin-Life-Cycle#onresize)
 * [Plugins](https://github.com/earthjs/earthjs/wiki/Internal-State-&-Function#plugins)
+  * [configPlugin](https://github.com/earthjs/earthjs/wiki/Internal-State-&-Function#configplugin)
   * [wheelZoomPlugin](https://github.com/earthjs/earthjs/wiki/Internal-State-&-Function#wheelzoomplugin)
   * [versorDragPlugin](https://github.com/earthjs/earthjs/wiki/Internal-State-&-Function#versordragplugin)
   * [autorotatePlugin](https://github.com/earthjs/earthjs/wiki/Internal-State-&-Function#autorotateplugin)
