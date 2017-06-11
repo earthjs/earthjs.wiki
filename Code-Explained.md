@@ -134,7 +134,7 @@ export default function(urlWorld, urlCountryNames) {
     }
 }
 ```
-Complete **renderOrder** array in [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js)
+#### **renderOrder** array in [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js)
 ```javascript
 renderOrder: [
     'renderThree',
