@@ -33,6 +33,8 @@
     - obj._.rotate(r);
     - obj._.refresh(x); // optional regex, ex: /anvas/ 
 
+### _Plugins_
+
 ##### autorotatePlugin
 ```javascript
 // use:
