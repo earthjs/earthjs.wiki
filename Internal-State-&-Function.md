@@ -35,6 +35,16 @@
 
 ### _Plugins_
 
+##### wheelZoomPlugin
+```javascript
+// use:
+obj._.proj.scale()
+obj._.scale() // obj._.resize(), obj._.refresh()
+             // => ..onResize(), ..onRefresh()
+// implement:
+onInit()
+```
+
 ##### versorDragPlugin
 ```javascript
 // use:
@@ -43,17 +53,6 @@ obj._.versor
 obj._.proj.rotate()
 obj._.rotate() // obj._.refresh() => ..onRefresh()
 obj._.refresh() // ..onRefresh()
-
-// implement:
-onInit()
-```
-
-##### wheelZoomPlugin
-```javascript
-// use:
-obj._.drag // true / false
-obj._.proj.scale()
-obj._.scale() // obj._.refresh() => ..onRefresh()
 
 // implement:
 onInit()
