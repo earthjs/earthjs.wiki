@@ -41,8 +41,19 @@
 obj._.drag // true / false
 obj._.versor
 obj._.proj.rotate()
-obj._.rotate() // obj._.refresh() => [...]onRefresh()
-obj._.refresh() // [...]onRefresh()
+obj._.rotate() // obj._.refresh() => ..onRefresh()
+obj._.refresh() // ..onRefresh()
+
+// implement:
+onInit()
+```
+
+##### wheelZoomPlugin
+```javascript
+// use:
+obj._.drag // true / false
+obj._.proj.scale()
+obj._.scale() // obj._.refresh() => ..onRefresh()
 
 // implement:
 onInit()
@@ -53,7 +64,7 @@ onInit()
 // use:
 obj._.drag // true / false
 obj._.proj.rotate()
-obj._.rotate() // obj._.refresh() => [...]onRefresh()
+obj._.rotate() // obj._.refresh() => ..onRefresh()
 
 // implement:
 onInit()
