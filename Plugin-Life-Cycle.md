@@ -24,6 +24,15 @@ export default function(url='/some/path.json') {
 immediately called after register the plugin to earthjs. 
 All plugins should implement this event.
 
+### onReady()
+will be called after ajax call and to make ajax call it need to have the **urls** property assigned.
+
+Plugins:
+* [placesPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/placesPlugin.js)
+* [worldCanvas](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
+* [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js)
+* [worldThreejs](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldThreejs.js)
+
 ### onRefresh()
 plugins that paint/draw to SVG or canvas should implement this event.
 
@@ -38,15 +47,6 @@ Plugins:
 * [pingsPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/pingsPlugin.js)
 * [placesPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/placesPlugin.js)
 * [threejsPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/threejsPlugin.js)
-* [worldCanvas](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
-* [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js)
-* [worldThreejs](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldThreejs.js)
-
-### onReady()
-will be called after ajax call and to make ajax call it need to have the **urls** property assigned.
-
-Plugins:
-* [placesPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/placesPlugin.js)
 * [worldCanvas](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
 * [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js)
 * [worldThreejs](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldThreejs.js)
