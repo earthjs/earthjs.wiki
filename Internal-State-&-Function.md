@@ -54,6 +54,10 @@ obj._.defs
 obj._.proj.scale()
 obj._.proj.center()
 
+// Expose:
+obj.$.svgAddBar()
+obj.$.svgClipPath()
+
 //implement:
 onInit()
 onReady()
