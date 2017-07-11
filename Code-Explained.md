@@ -48,7 +48,7 @@ Resize    | g._.resize()
 
 **g.** represent the instance of earthjs._
 
-Correspinging plugin function is getting called:
+Corresponding plugin function is getting called:
 
 earthjs code       | plugins code
 -------------------|------------------------
