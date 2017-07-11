@@ -30,18 +30,18 @@ at this point, code is preparing svg to be use and internal state is initialized
 <script>
     const g = earthjs();
     g.register(earthjs.plugins.graticulePlugin());
-    g.svgDraw();
+    g.create();
 </script>
 ```
 Graticule data is predefined in D3js, no external data needed, but it [need some code](https://bl.ocks.org/mbostock/5731578) to show it. The  [graticulePlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/graticulePlugin.js) is defined for it, and in there we can examine the code to understanding some of scenario the can be happend when user do the basic interaction to the globe.
-To paint the graticule it need to call **svgDraw()**.
+To paint the graticule it need to call **create()**.
 
 ### Some scenarios that can be happend to the globe
 Whether it use SVG, Canvas or Threejs, the (plugin) developer who use earthjs library should be able to understand in which part of earthjs code and which part of the plugins do the trick.
 
 use cases | earthjs code
 ----------|--------------
-Paint     | g.svgDraw()  
+Paint     | g.create()  
 Drag      | g._.rotate()
 Rotate    | g._.rotate()
 Resize    | g._.resize()
@@ -52,7 +52,7 @@ Corresponding plugin function is getting called:
 
 earthjs code       | plugins code
 -------------------|------------------------
-g.svgDraw()        | g.$.[func. name]
+g.create()         | g.$.[func. name]
 g.register(...)    | g.[pluginName].onInit()
 {urls:} is defined | g.[pluginName].onReady()**
 g._.resize()       | g.[pluginName].onResize()
@@ -70,14 +70,14 @@ to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earth
 const g = earthjs();
 g.register(earthjs.plugins.worldPlugin('./d/world-110m.json'));
 g.ready(function(){
-    g.svgDraw();
+    g.create();
 })
 ```
 to start triggering ajax, use function **ready()** and pass in parameter code to be executed.
 
 ![worldPlugin](https://earthjs.github.io/images/worldPlugin.png)
 
-#### How svgDraw works
+#### How create works
 you need to digging into  [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js) or check below snippet code. basically exposing **svgAddWorldOrCountries()** to the **$** namespace
 ```javascript
 export default function(urlWorld, urlCountryNames) {
@@ -92,7 +92,7 @@ export default function(urlWorld, urlCountryNames) {
     }
 }
 ```
-**svgDraw()** will try to find matches function in **$** namespace with **renderOrder** array in [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js) and execute it.
+**create()** will try to find matches function in **$** namespace with **renderOrder** array in [earthjs](https://github.com/earthjs/earthjs/blob/master/src/earthjs.js) and execute it.
 
 ### Using canvas to draw the world
 Canvas is much faster to draw compared with SVG, to begin with we need to use [*canvasPlugin*](https://github.com/earthjs/earthjs/blob/master/src/plugins/canvasPlugin.js) and [*worldCanvas*](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldCanvas.js)
@@ -101,7 +101,7 @@ const g = earthjs();
 g.register(earthjs.plugins.canvasPlugin());
 g.register(earthjs.plugins.worldCanvas('./d/world-110m.json'));
 g.ready(function(){
-    g.svgDraw();
+    g.create();
 })
 
 ```
@@ -173,7 +173,7 @@ Example SVG & Canvas plugins used to generate **ocean**, **graticule** and **lan
     g.register(earthjs.plugins.canvasPlugin());
     g.register(earthjs.plugins.worldCanvas('./d/world-110m.json'));
     g.ready(function(){
-        g.svgDraw();
+        g.create();
     })
 </script>
 ```
@@ -188,7 +188,7 @@ To overcome that limitation, canvas drawing need to use standalone(outside SVG) 
     // code same as above
     g.canvasPlugin.selectAll('canvas');
     g.ready(function(){
-        g.svgDraw();
+        g.create();
     })
 </script>
 ```
@@ -215,7 +215,7 @@ in here, **graticuleCanvas** draw to the first canvas and **worldCanvas** draw t
     g.worldCanvas.drawTo([1]);
 
     g.ready(function(){
-        g.svgDraw();
+        g.create();
     })
 </script>
 ```
