@@ -24,7 +24,7 @@
 
 #### use in application
     - obj.register()
-    - obj.svgDraw()
+    - obj.create()
     - obj.ready()
 
 #### use in plugins
@@ -38,7 +38,7 @@
 ##### configPlugin
 ```javascript
 // use:
-obj.svgDraw()
+obj.create()
 ```
 
 ##### wheelZoomPlugin
