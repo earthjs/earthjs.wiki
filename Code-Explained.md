@@ -25,13 +25,13 @@ Six available options can be define, options to define SVG size use **width** & 
 ```
 at this point, code is preparing the projection and internal state being initialised.  
 
-### Add *graticuleCanvas*
+### Add *graticuleSvg*
 ```html
 <svg id="earth"/>
 
 <script>
     const g = earthjs()
-    .register(earthjs.plugins.graticuleCanvas())
+    .register(earthjs.plugins.graticuleSvg())
     .create();
 </script>
 ```
@@ -62,12 +62,12 @@ g._.intervalRun()  | g.[pluginName].onInterval()
 
 \*\* when plugin get executed and the return value have a "urls" key, it will **register promeses ajax call** and will execute onReady function.
 
-### Add *worldPlugin*
-to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js), one of the options need to be pass is url topojson world.
+### Add *worldSvg*
+one of the options need to be pass is url topojson world.
 
 ```javascript
-const g = earthjs();
-g.register(earthjs.plugins.worldPlugin('./d/world-110m.json'));
+const g = earthjs()
+.register(earthjs.plugins.worldSvg('./d/world-110m.json'));
 g.ready(function(){
     g.create();
 })
