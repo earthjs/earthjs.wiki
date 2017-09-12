@@ -53,16 +53,14 @@ Corresponding plugin function is getting called:
 
 earthjs code       | plugins code
 -------------------|------------------------
-g.create()         | g.$.[func. name]
 g.register(...)    | g.[pluginName].onInit()
 {urls:} is defined | g.[pluginName].onReady()**
+g.create()         | g.[pluginName].onCreate()
 g._.resize()       | g.[pluginName].onResize()
 g._.refresh()      | g.[pluginName].onRefresh()
 g._.intervalRun()  | g.[pluginName].onInterval()
 
-If plugin functionality is to paint/draw, it need to register function to **$** namespace.
-
-\*\* when plugin return value contain {urls:...}, it will **register promeses ajax call** and will execute onReady function.
+\*\* when plugin get executed and the return value have a "urls" key, it will **register promeses ajax call** and will execute onReady function.
 
 ### Add *worldPlugin*
 to draw the world, it need to use [worldPlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/worldPlugin.js), one of the options need to be pass is url topojson world.
