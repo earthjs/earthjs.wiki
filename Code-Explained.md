@@ -91,7 +91,7 @@ for Canvas rendering multiple times will result of overwrite the previous render
 #### Layers
 earthjs can use multiple layers and from the perspective of developer who use it can be transparent, by mixing use of svg plugins and canvas. Or manipulate/control in which layer plugin should be drawing to.
 
-![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/images/layers.png)
+![layers](https://raw.githubusercontent.com/earthjs/earthjs.github.io/master/img/layers.png)
 
 ##### Internal Canvas.
 Example SVG & Canvas plugins used to generate **ocean**, **graticule** and **land** of the world. Canvas  automatically generated inside SVG element as **foreignObject**.
