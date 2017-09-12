@@ -4,14 +4,16 @@
 
 <script>
     const g = earthjs({
-        height: 900, // 500
-        width: 1200, // 700
-        rotate: 0,   // 130
-        select: '#earthjs' // #earth
+        width:  700, 
+        height: 500,
+        selector: '#earth-js',
+        rotate: [130,-33,-11],
+        transparent: false,
+        padding: 0
     });
 </script>
 ```
-Four Available option can be define, options to define SVG size use **width** & **height**, option to display the globe to specific degree use **rotate**, and to get the SVG element from DOM use **select**. Those options can be omitted and default value will be used, values commented on right are default value.
+Six Available options can be define, options to define SVG size use **width** & **height**, option to display the globe to specific degree use **rotate**, and to get the SVG element from DOM use **selector**. Those options can be omitted and default value will be used, example above is the default value.
 ## Start earthjs with default options:
 
 ```html
