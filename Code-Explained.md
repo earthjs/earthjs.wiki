@@ -131,12 +131,12 @@ in here, **graticuleCanvas** draw to the first canvas and **worldCanvas** draw t
 <canvas></canvas>
 <canvas></canvas>
 <script>
-    const g = earthjs();
-    g.register(earthjs.plugins.versorDragPlugin());
-    g.register(earthjs.plugins.oceanPlugin());
-    g.register(earthjs.plugins.canvasPlugin());
-    g.register(earthjs.plugins.graticuleCanvas());
-    g.register(earthjs.plugins.worldCanvas('./d/world-110m.json'));
+    const g = earthjs()
+    .register(earthjs.plugins.mousePlugin())
+    .register(earthjs.plugins.oceanSvg())
+    .register(earthjs.plugins.canvasPlugin())
+    .register(earthjs.plugins.graticuleCanvas())
+    .register(earthjs.plugins.worldCanvas('./d/world-110m.json'));
 
     g.graticuleCanvas.style({line: 'rgba(119,119,119, 1)'});
     g.worldCanvas.style({land: 'rgba(117, 87, 57, 1)'});
