@@ -1,6 +1,6 @@
 ## Start earthjs with all options:
 ```html
-<svg id="earthjs"/>
+<svg id="earth-js"/>
 
 <script>
     const g = earthjs({
