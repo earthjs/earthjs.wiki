@@ -13,7 +13,7 @@
     });
 </script>
 ```
-Six Available options can be define, options to define SVG size use **width** & **height**, option to display the globe to specific degree use **rotate**, and to get the SVG element from DOM use **selector**. Those options can be omitted and default value will be used, example above is the default value.
+Six available options can be define, options to define SVG size use **width** & **height**, option to display the globe to specific degree use **rotate**, and to get the SVG element from DOM use **selector**. Those options can be omitted and default value will be used, example above is the default value.
 ## Start earthjs with default options:
 
 ```html
@@ -23,16 +23,16 @@ Six Available options can be define, options to define SVG size use **width** & 
     const g = earthjs();
 </script>
 ```
-at this point, code is preparing svg to be use and internal state is initialized.  
+at this point, code is preparing the projection and internal state being initialised.  
 
-### Add *graticulePlugin*
+### Add *graticuleCanvas*
 ```html
 <svg id="earth"/>
 
 <script>
-    const g = earthjs();
-    g.register(earthjs.plugins.graticulePlugin());
-    g.create();
+    const g = earthjs()
+    .register(earthjs.plugins.graticuleCanvas())
+    .create();
 </script>
 ```
 Graticule data is predefined in D3js, no external data needed, but it [need some code](https://bl.ocks.org/mbostock/5731578) to show it. The  [graticulePlugin](https://github.com/earthjs/earthjs/blob/master/src/plugins/graticulePlugin.js) is defined for it, and in there we can examine the code to understanding some of scenario the can be happend when user do the basic interaction to the globe.
