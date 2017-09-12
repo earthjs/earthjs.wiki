@@ -98,11 +98,11 @@ Example SVG & Canvas plugins used to generate **ocean**, **graticule** and **lan
 ```html
 <svg id="earth"></svg>
 <script>
-    const g = earthjs();
-    g.register(earthjs.plugins.oceanPlugin());
-    g.register(earthjs.plugins.graticulePlugin());
-    g.register(earthjs.plugins.canvasPlugin());
-    g.register(earthjs.plugins.worldCanvas('./d/world-110m.json'));
+    const g = earthjs()
+    .register(earthjs.plugins.oceanSvg())
+    .register(earthjs.plugins.graticuleSvg())
+    .register(earthjs.plugins.canvasPlugin())
+    .register(earthjs.plugins.worldCanvas('./d/world-110m.json'));
     g.ready(function(){
         g.create();
     })
